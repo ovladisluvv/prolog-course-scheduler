@@ -74,12 +74,14 @@ print_group_lessons([lesson(Day, Prof)|T]) :-
 print_commands :-
     nl,
     writeln('Команды (в конце каждой команды вводите точку):'),
-    writeln('  week. - расписание на неделю'),
+    writeln('  week. - просмотр вариантов расписания на неделю'),
     writeln('  day(monday). - расписание на указанный день'),
     writeln('  groups. - составы групп и преподаватели'),
     writeln('  save(\'schedule_saved.pl\'). - сохранить расписание'),
-    writeln('  next. - следующий вариант расписания'),
-    writeln('  exit. - выход').
+    writeln('  exit. - выход'),
+    nl,
+    writeln('При просмотре вариантов: ; - следующий вариант, Enter - выбрать текущий'),
+    writeln('После выбора варианта можно ввести другую команду').
 
 print_welcome :-
     writeln('Добро пожаловать в планировщик курсов!'),
@@ -92,7 +94,5 @@ print_schedule(Schedule) :-
     print_groups(Schedule).
 
 print_no_schedule :- writeln('Невозможно составить расписание, т.к. нет допустимых вариантов').
-
-print_prompt :- writeln('> ').
 
 print_unknown_command :- writeln('Неизвестная команда. Введите одну из следующих команд:'), print_commands.
